@@ -1,0 +1,76 @@
+# Training settings for the skrl library (alternative to RSL-RL), PPO algorithm for the B601-RS reach task.
+# Same idea as ``rsl_rl_ppo_cfg.py``: a policy network and a value network, both with two hidden layers of 128 neurons.
+seed: 42
+
+# Neural networks.
+models:
+  separate: False
+  # Policy ("actor"): decides the action; the Gaussian adds random exploration around it.
+  policy:
+    class: GaussianMixin
+    clip_actions: False
+    clip_log_std: True
+    min_log_std: -20.0
+    max_log_std: 2.0
+    initial_log_std: 0.0
+    network:
+      - name: net
+        input: OBSERVATIONS
+        layers: [128, 128]
+        activations: elu
+    output: ACTIONS
+  # Value function ("critic"): estimates how good the current state is.
+  value:
+    class: DeterministicMixin
+    clip_actions: False
+    network:
+      - name: net
+        input: OBSERVATIONS
+        layers: [128, 128]
+        activations: elu
+    output: ONE
+
+# Storage of the experience collected during simulation (-1 = same size as one rollout).
+memory:
+  class: RandomMemory
+  memory_size: -1
+
+# PPO hyper-parameters.
+agent:
+  class: PPO
+  rollouts: 24  # steps collected from each environment before every update
+  learning_epochs: 5
+  mini_batches: 4
+  discount_factor: 0.99
+  lambda: 0.95
+  learning_rate: 1.0e-03
+  learning_rate_scheduler: KLAdaptiveLR  # adapts the learning rate automatically
+  learning_rate_scheduler_kwargs:
+    kl_threshold: 0.01
+  state_preprocessor: RunningStandardScaler  # normalises observations
+  state_preprocessor_kwargs: null
+  value_preprocessor: RunningStandardScaler
+  value_preprocessor_kwargs: null
+  random_timesteps: 0
+  learning_starts: 0
+  grad_norm_clip: 1.0
+  ratio_clip: 0.2
+  value_clip: 0.2
+  clip_predicted_values: True
+  entropy_loss_scale: 0.01
+  value_loss_scale: 1.0
+  kl_threshold: 0.0
+  rewards_shaper_scale: 1.0
+  time_limit_bootstrap: False
+  # Where logs and checkpoints are written.
+  experiment:
+    directory: "reach_rebot_b601rs"
+    experiment_name: ""
+    write_interval: auto
+    checkpoint_interval: auto
+
+# Training loop: total number of simulation steps.
+trainer:
+  class: SequentialTrainer
+  timesteps: 24000
+  environment_info: log

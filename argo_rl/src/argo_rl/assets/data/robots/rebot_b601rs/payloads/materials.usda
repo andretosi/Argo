@@ -1,0 +1,201 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.4"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "rs_base_black"
+    {
+        color3f inputs:diffuseColor = (0.004400849, 0.005422868, 0.0048963083)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_base_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_base_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_base_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_base_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_base_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rs_anodized_silver"
+    {
+        color3f inputs:diffuseColor = (0.4769998, 0.5382356, 0.49190506)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_anodized_silver/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_anodized_silver.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_anodized_silver.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_anodized_silver.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_anodized_silver.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rs_motor_black"
+    {
+        color3f inputs:diffuseColor = (0.003501015, 0.0041182726, 0.0038465736)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_motor_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_motor_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_motor_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_motor_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_motor_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rs_pla_black"
+    {
+        color3f inputs:diffuseColor = (0.008540382, 0.010979338, 0.010336018)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_pla_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_pla_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_pla_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_pla_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_pla_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rs_seeed_green"
+    {
+        color3f inputs:diffuseColor = (0.484419, 0.66485995, 0.013046813)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_seeed_green/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_seeed_green.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_seeed_green.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_seeed_green.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_seeed_green.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "rs_wordmark_black"
+    {
+        color3f inputs:diffuseColor = (0.0007738014, 0.0009285618, 0.0008511815)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rs_wordmark_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rs_wordmark_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rs_wordmark_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rs_wordmark_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rs_wordmark_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+}
+

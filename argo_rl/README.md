@@ -4,11 +4,17 @@ An installable downstream Isaac Lab task package with a standard uv `src` layout
 
 The registered tasks are:
 - `ArgoRl-Balance-Cartpole`
+- `ArgoRl-Reach-RebotB601Rs`
+- `ArgoRl-Reach-Play-RebotB601Rs`
 - `ArgoRl-Velocity-Flat-UnitreeGo2`
 - `ArgoRl-Velocity-Rough-UnitreeGo2`
 
 The `velocity` task family is copied from Isaac Lab's `isaaclab_tasks/core/velocity` (shared base config and MDP terms,
 plus the Unitree Go2 robot config as a reference for small quadrupeds).
+
+The `reach` task family provides a multi-backend digital twin for the **Seeed reBot Arm B601-RS** (6-DoF RobStride arm +
+2-finger prismatic gripper) with presets for joint position control (`presets=joint_pos`), native Newton IK
+(`presets=newton_ik`), differential IK (`presets=diffik`), and optional binary gripper actuation (`presets=binary`).
 
 
 ## Installation
@@ -67,6 +73,29 @@ uv run isaaclab benchmark training --rl_library <RL_LIBRARY> --task <TASK_NAME> 
 ```
 
 Use `physics=<PRESET>` to select one of the presets shown by `isaaclab list_envs`.
+
+### reBot Arm B601-RS quick commands
+
+```bash
+# CPU development without an NVIDIA GPU (Newton MJWarp on CPU)
+uv run isaaclab zero_agent --task ArgoRl-Reach-RebotB601Rs --num_envs 4 --max_steps 50 --device cpu
+uv run isaaclab train --rl_library rsl_rl --task ArgoRl-Reach-RebotB601Rs --num_envs 8 --max_iterations 2 --device cpu
+
+# With the Newton OpenGL interactive viewer or Rerun visualizer
+uv run isaaclab zero_agent --task ArgoRl-Reach-Play-RebotB601Rs --num_envs 4 --viz newton_gl --device cpu
+uv run --extra rerun isaaclab zero_agent --task ArgoRl-Reach-Play-RebotB601Rs --num_envs 4 --viz rerun --device cpu
+
+# With binary gripper actuation or native Newton Cartesian IK
+uv run isaaclab random_agent --task ArgoRl-Reach-RebotB601Rs presets=binary --num_envs 4 --device cpu
+uv run isaaclab random_agent --task ArgoRl-Reach-RebotB601Rs presets=newton_ik --num_envs 4 --device cpu
+```
+
+To regenerate the multi-physics OpenUSD asset under `src/argo_rl/assets/data/robots/rebot_b601rs/` from an official
+`ReBot_Arm_RS.urdf`:
+
+```bash
+uv run --extra importers python scripts/build_rebot_b601rs_usd.py --urdf <path/to/ReBot_Arm_RS.urdf>
+```
 
 ## Project structure
 

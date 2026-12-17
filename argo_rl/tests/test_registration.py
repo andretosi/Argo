@@ -10,12 +10,23 @@ import gymnasium as gym
 import argo_rl.tasks  # noqa: F401
 
 
-def test_task_registrations():
+def test_task_registrations() -> None:
     """The project tasks must expose valid environment and agent entry points."""
+    # For every task id: the entry points that must be found in its Gym registration.
     expected = {
         "ArgoRl-Balance-Cartpole": {
             "entry_point": "argo_rl.tasks.balance.config.cartpole.env:BalanceEnv",
             "env_cfg_entry_point": "argo_rl.tasks.balance.config.cartpole.env_cfg:BalanceEnvCfg",
+        },
+        "ArgoRl-Reach-RebotB601Rs": {
+            "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
+            "env_cfg_entry_point": ("argo_rl.tasks.reach.config.rebot_b601rs.env_cfg:RebotB601RsReachEnvCfg"),
+            "default_agent": "rsl_rl",
+        },
+        "ArgoRl-Reach-Play-RebotB601Rs": {
+            "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
+            "env_cfg_entry_point": ("argo_rl.tasks.reach.config.rebot_b601rs.env_cfg:RebotB601RsReachPlayEnvCfg"),
+            "default_agent": "rsl_rl",
         },
         "ArgoRl-Velocity-Flat-UnitreeGo2": {
             "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
