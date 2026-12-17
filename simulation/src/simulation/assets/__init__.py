@@ -7,5 +7,5 @@
 
 from pathlib import Path
 
-ARGO_RL_ASSETS_DIR = Path(__file__).resolve().parent / "data"
+SIMULATION_ASSETS_DIR = Path(__file__).resolve().parent / "data"
 """Path to project-owned asset data."""

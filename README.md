@@ -23,5 +23,5 @@ and code in this repository.
 
 ## Projects
 
-- [ARGO RL](argo_rl/README.md) contains the Isaac Lab project for quadruped simulation and reinforcement learning.
+- [Simulation](simulation/README.md) contains the Isaac Lab project for quadruped simulation and reinforcement learning.
 - [SpotMicro](legacy/spotmicro/README.md) preserves the earlier MuJoCo model, training tools and setup instructions.

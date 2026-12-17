@@ -11,9 +11,8 @@ logs/
 outputs/
 videos/
 wandb/
+/imgui.ini
 
-# The parent repository ignores every .vscode/ folder; keep this project's editor templates.
-!.vscode/
 .vscode/settings.json
 .vscode/launch.json
 pyrightconfig.json
