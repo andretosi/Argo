@@ -28,7 +28,6 @@ wandb/
 checkpoints/
 policies/
 states/
-ml_training/training/data/
 automated_training/
 *.zip
 *.pkl
@@ -43,7 +42,3 @@ site/
 # CAD backups
 *.FCStd1
 *.blend1
-
-# Plots (images used in docs are kept)
-*.png
-!docs/**/*.png
