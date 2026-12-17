@@ -1,4 +1,4 @@
-# Install from the repository root: pip install -r docs/requirements.txt
+# From the repository root, run pip install -r legacy/spotmicro/docs/requirements.txt
 mkdocs<2                   # mkdocs-material does not support MkDocs 2.0
 mkdocs-material
 mkdocstrings

@@ -30,9 +30,9 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: ml_training
+        working-directory: legacy/spotmicro/ml_training
     env:
-      PYTHONPATH: ${{ github.workspace }}/ml_training  # spotmicro, commands, training, ...
+      PYTHONPATH: ${{ github.workspace }}/legacy/spotmicro/ml_training  # spotmicro, commands, training, ...
       SDL_VIDEODRIVER: dummy  # pygame (joystick device) without a display
       PYGAME_HIDE_SUPPORT_PROMPT: "1"
       GIT_PYTHON_REFRESH: quiet
@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: ml_training/requirements.txt
+          cache-dependency-path: legacy/spotmicro/ml_training/requirements.txt
       - name: System libraries (OpenGL for MuJoCo)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libosmesa6 libglfw3
       - name: Python dependencies
@@ -58,5 +58,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: ml_training/coverage.xml
+          path: legacy/spotmicro/ml_training/coverage.xml
           if-no-files-found: ignore

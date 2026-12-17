@@ -1,0 +1,5 @@
+ml_training/training/data/
+
+# Plots (images used in docs are kept)
+*.png
+!docs/**/*.png
